@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Razorpay Payment</title>
+</head>
+<body>
+<h2>Pay with Razorpay</h2>
+<form th:action="@{/createOrder}" method="post">
+  <label>Amount: ₹</label>
+  <input type="number" name="amount" required/>
+  <button type="submit">Pay</button>
+</form>
+</body>
+</html>

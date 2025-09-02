@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Checkout</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<h2>Processing Payment...</h2>
+
+<script th:inline="javascript">
+  var options = {
+      "key": [[${key}]],
+      "amount": [[${amount}]],
+      "currency": "INR",
+      "name": "My Demo Site",
+      "description": "Test Transaction",
+      "order_id": [[${orderId}]],
+      "handler": function (response) {
+          alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+          // You can also POST these details to the backend to verify.
+      },
+      "prefill": {
+          "name": "Bharat Bhushan",
+          "email": "bharat@example.com"
+      },
+      "theme": {
+          "color": "#3399cc"
+      }
+  };
+  var rzp = new Razorpay(options);
+  rzp.open();
+</script>
+
+</body>
+</html>
